@@ -43,12 +43,12 @@
 </script>
 
 <div class="w-full">
-	<!-- Hidden file input -->
+	<!-- Accessible hidden file input -->
 	<input
 		type="file"
 		bind:this={fileInputElement}
 		onchange={handleInputChange}
-		class="hidden"
+		class="sr-only peer"
 		id="file-upload-input"
 	/>
 
@@ -57,21 +57,21 @@
 		ondrop={handleDrop}
 		ondragover={handleDragOver}
 		ondragleave={handleDragLeave}
-		class="relative flex flex-col items-center justify-center p-8 sm:p-12 rounded-lg border-2 border-dashed cursor-pointer transition-all duration-200 group overflow-hidden {theme.current === 'dark'
+		class="relative flex flex-col items-center justify-center p-8 sm:p-12 rounded-md border-2 border-dashed cursor-pointer transition-[background-color,border-color,transform] duration-200 group overflow-hidden peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#7B919C] peer-focus-visible:border-[#7B919C] {theme.current === 'dark'
 			? (isDragging
 				? 'border-[#7B919C] bg-[#57707A]/20 scale-[1.005]'
-				: 'border-[#57707A]/40 hover:border-[#57707A] bg-[#21262F]/60 hover:bg-[#21262F]')
+				: 'border-[#57707A]/40 hover:border-[#7B919C]/70 bg-[#21262F]/60 hover:bg-[#21262F]')
 			: (isDragging
 				? 'border-[#57707A] bg-[#C5BAC4]/40 scale-[1.005]'
-				: 'border-[#C5BAC4] hover:border-[#7B919C] bg-[#ECEAE9] hover:bg-[#F2EFEB]')}"
+				: 'border-[#C5BAC4] hover:border-[#7B919C] bg-[#ECEAE9] hover:bg-[#DFDCDB]/70')}"
 	>
 		<!-- Center icon container with edgy geometry -->
 		<div
-			class="relative mb-5 flex items-center justify-center w-16 h-16 rounded-md border transition-all duration-200 {theme.current === 'dark'
+			class="relative mb-5 flex items-center justify-center w-16 h-16 rounded-md border transition-colors duration-200 {theme.current === 'dark'
 				? 'bg-[#16191E] border-[#57707A]/60 text-[#7B919C] group-hover:border-[#7B919C] group-hover:text-[#DEDCDC]'
-				: 'bg-[#DFDCDB] border-[#989DAA] text-[#57707A] group-hover:border-[#57707A] group-hover:text-[#191D23]'}"
+				: 'bg-[#DFDCDB] border-[#C5BAC4] text-[#57707A] group-hover:border-[#7B919C] group-hover:text-[#191D23]'}"
 		>
-			<UploadCloud class="w-8 h-8 transition-transform group-hover:-translate-y-0.5" />
+			<UploadCloud class="w-8 h-8 transition-transform duration-200 group-hover:-translate-y-0.5" />
 			<div
 				class="absolute -bottom-1 -right-1 w-6 h-6 rounded-sm flex items-center justify-center text-white bg-[#57707A] border {theme.current === 'dark'
 					? 'border-[#191D23]'
@@ -83,7 +83,7 @@
 
 		<!-- Main instructions -->
 		<h3
-			class="text-lg sm:text-xl font-bold tracking-tight mb-1.5 text-center transition-colors {theme.current === 'dark'
+			class="font-lexend text-lg sm:text-xl font-bold tracking-tight mb-1.5 text-center transition-colors {theme.current === 'dark'
 				? 'text-[#DEDCDC]'
 				: 'text-[#191D23]'}"
 		>
@@ -105,9 +105,9 @@
 		</p>
 
 		<!-- Feature Badges with edgy styling -->
-		<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs">
+		<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 text-xs">
 			<div
-				class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-mono {theme.current === 'dark'
+				class="flex items-center gap-1.5 px-2.5 py-1 rounded-sm border font-mono {theme.current === 'dark'
 					? 'bg-[#16191E] border-[#57707A]/40 text-[#989DAA]'
 					: 'bg-[#DFDCDB] border-[#C5BAC4] text-[#57707A]'}"
 			>
@@ -115,7 +115,7 @@
 				<span>64 KB Chunk Streaming</span>
 			</div>
 			<div
-				class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-mono {theme.current === 'dark'
+				class="flex items-center gap-1.5 px-2.5 py-1 rounded-sm border font-mono {theme.current === 'dark'
 					? 'bg-[#16191E] border-[#57707A]/40 text-[#989DAA]'
 					: 'bg-[#DFDCDB] border-[#C5BAC4] text-[#57707A]'}"
 			>
@@ -123,7 +123,7 @@
 				<span>Zero Cloud Storage</span>
 			</div>
 			<div
-				class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-mono {theme.current === 'dark'
+				class="flex items-center gap-1.5 px-2.5 py-1 rounded-sm border font-mono {theme.current === 'dark'
 					? 'bg-[#16191E] border-[#57707A]/40 text-[#989DAA]'
 					: 'bg-[#DFDCDB] border-[#C5BAC4] text-[#57707A]'}"
 			>

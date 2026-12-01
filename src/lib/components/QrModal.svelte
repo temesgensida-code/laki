@@ -42,7 +42,7 @@
 
 {#if isOpen}
 	<div
-		class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
+		class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-panel-enter"
 		tabindex="-1"
 		role="presentation"
 	>
@@ -66,9 +66,9 @@
 			<button
 				type="button"
 				onclick={onClose}
-				class="absolute top-4 right-4 p-1.5 rounded-md border transition-colors cursor-pointer {theme.current === 'dark'
-					? 'bg-[#16191E] text-[#989DAA] hover:text-[#DEDCDC] border-[#57707A]/50'
-					: 'bg-[#DFDCDB] text-[#57707A] hover:text-[#191D23] border-[#989DAA]'}"
+				class="absolute top-4 right-4 p-1.5 rounded-md border edgy-btn cursor-pointer {theme.current === 'dark'
+					? 'bg-[#16191E] text-[#989DAA] hover:text-[#DEDCDC] border-[#57707A]/50 hover:border-[#7B919C]'
+					: 'bg-[#DFDCDB] text-[#57707A] hover:text-[#191D23] border-[#C5BAC4] hover:border-[#7B919C]'}"
 				aria-label="Close"
 			>
 				<X class="w-4 h-4" />
@@ -77,14 +77,14 @@
 			<div
 				class="inline-flex items-center justify-center w-10 h-10 rounded-md border mb-3 transition-colors {theme.current === 'dark'
 					? 'bg-[#16191E] border-[#57707A]/60 text-[#7B919C]'
-					: 'bg-[#DFDCDB] border-[#989DAA] text-[#57707A]'}"
+					: 'bg-[#DFDCDB] border-[#C5BAC4] text-[#57707A]'}"
 			>
 				<QrCode class="w-5 h-5" />
 			</div>
 
 			<h3
 				id="qr-modal-title"
-				class="text-lg font-bold tracking-tight mb-1 {theme.current === 'dark'
+				class="font-lexend text-lg font-bold tracking-tight mb-1 {theme.current === 'dark'
 					? 'text-[#DEDCDC]'
 					: 'text-[#191D23]'}"
 			>
@@ -102,7 +102,7 @@
 			<div
 				class="p-4 rounded-md border inline-block mx-auto mb-4 {theme.current === 'dark'
 					? 'bg-[#16191E] border-[#57707A]/50'
-					: 'bg-[#DFDCDB] border-[#989DAA]'}"
+					: 'bg-[#DFDCDB] border-[#C5BAC4]'}"
 			>
 				{#if qrDataUrl}
 					<img src={qrDataUrl} alt="Transfer QR Code" class="w-56 h-56 rounded-sm object-contain" />
